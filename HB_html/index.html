@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Сюрприз 🎉</title>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<style>
+body {
+    margin: 0;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    font-family: Arial, sans-serif;
+    text-align: center;
+    color: white;
+    overflow: hidden;
+}
+.container {
+    margin-top: 12%;
+}
+h1 {
+    font-size: 28px;
+}
+button {
+    margin-top: 20px;
+    padding: 15px 30px;
+    font-size: 18px;
+    border: none;
+    border-radius: 30px;
+    background: white;
+    color: #ff4081;
+    cursor: pointer;
+    transition: 0.3s;
+}
+button:hover {
+    transform: scale(1.1);
+}
+#countdown {
+    font-size: 50px;
+    margin-top: 20px;
+}
+iframe {
+    margin-top: 20px;
+    width: 90%;
+    height: 450px;
+    border-radius: 20px;
+}
+
+/* 🎈 Шарики */
+.balloon {
+    position: absolute;
+    bottom: -150px;
+    width: 60px;
+    animation: float 10s infinite ease-in;
+}
+@keyframes float {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-120vh); }
+}
+</style>
+</head>
+<body>
+
+<!-- 🎈 Шарики -->
+<img src="https://i.imgur.com/OdL0XPt.png" class="balloon" style="left:10%; animation-duration:9s;">
+<img src="https://i.imgur.com/OdL0XPt.png" class="balloon" style="left:40%; animation-duration:11s;">
+<img src="https://i.imgur.com/OdL0XPt.png" class="balloon" style="left:70%; animation-duration:8s;">
+
+<div class="container" id="startScreen">
+    <h1>
+        🎂 С Днём Рождения, любимая сестра! 🎂<br><br>
+        Сегодня твой день 😎<br>
+        Готова к сюрпризу?
+    </h1>
+    <button onclick="startSurprise()">🎉 ЖМИ СЮДА 🎉</button>
+</div>
+
+<div class="container" id="countdownScreen" style="display:none;">
+    <h1>Приготовьсяяя 😄</h1>
+    <div id="countdown">3</div>
+</div>
+
+<div class="container" id="videoScreen" style="display:none;">
+    <h1>Это для тебя 💖</h1>
+    <iframe
+        src="https://drive.google.com/file/d/1BNf9xN7JoHG2yCk0Ef1MARd3mMQ7P79h/preview"
+        frameborder="0"
+        allow="autoplay"
+        allowfullscreen>
+    </iframe>
+</div>
+
+<script>
+function startSurprise() {
+    document.getElementById("startScreen").style.display = "none";
+    document.getElementById("countdownScreen").style.display = "block";
+
+    let count = 3;
+    let countdownElement = document.getElementById("countdown");
+
+    let interval = setInterval(function() {
+        count--;
+        countdownElement.textContent = count;
+
+        if (count === 0) {
+            clearInterval(interval);
+            showVideo();
+        }
+    }, 1000);
+}
+
+function showVideo() {
+    document.getElementById("countdownScreen").style.display = "none";
+    document.getElementById("videoScreen").style.display = "block";
+
+    // 🎊 Конфетти
+    confetti({
+        particleCount: 200,
+        spread: 100,
+        origin: { y: 0.6 }
+    });
+}
+</script>
+
+</body>
+</html>
+
